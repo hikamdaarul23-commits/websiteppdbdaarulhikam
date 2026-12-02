@@ -276,6 +276,7 @@ body *{text-transform:none;}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+let proofPreviewUrl=null;
 const nj=v=>String(v||'').replace(/^LAKI LAKI$/,'LAKI-LAKI');
 const BUCKET='berkas';
 const safeName=s=>String(s||'').replace(/[\\/:*?"<>|]+/g,'-').trim()||'tanpa-nama';
@@ -693,7 +694,6 @@ function uploadProofCicilan(i,j){
   }catch(e){setCloudStatus('Gagal mengunggah bukti cicilan: '+e.message,'bad');alert('Bukti gagal disimpan: '+e.message)}
  };inp.click()
 }
-let proofPreviewUrl=null;
 async function previewProofCicilan(i,j){
  const h=data.initial[i]?.riwayat?.[j];if(!h?.bukti){alert('Bukti pembayaran belum tersedia.');return}
  try{
